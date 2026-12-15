@@ -51,6 +51,7 @@ Technologies explored: Linux, Docker, Git, SSH, DNS, TCP/IP, Tailscale and Green
 - Headless Ubuntu server with self-hosted services and Tailscale remote access. Public exposure and current service bindings are pending a fresh audit.
 - Selected admin dashboards locked to localhost and reached via **SSH tunnels**; key-based SSH; random database passwords and changed Greenbone default credentials.
 - Ran a **vulnerability scan on my own server** with Greenbone, identified a low-severity finding and verified a kernel configuration change. A follow-up scan and persistence check are planned.
+- Traced a post-relocation outage to a leftover lab firewall rule with a packet capture, moved the server to **wired Ethernet** and fixed services that failed to start after reboot.
 - This repository is a growing record of what I build, what breaks, how I troubleshoot it and what I learn.
 
 ---
@@ -77,7 +78,8 @@ Working dedicated lab router with an internet uplink connected when required. Is
 
 ## December 2026 infrastructure update
 
-- Migrated the preferred IPv4 route to wired Ethernet; verified a negotiated 1 Gbps full-duplex link. Wireless remains connected at a lower route priority; failover has not been tested.
+- Moved the preferred IPv4 route to wired Ethernet (1 Gbps full duplex) after diagnosing a leftover firewall rule that dropped wired traffic. Wireless stays connected at lower priority; failover testing is pending.
+- Fixed Pi-hole failing at boot, removed the host's DNS dependency on Pi-hole and enabled unattended security updates and SMART monitoring.
 - Switched Greenbone to on-demand operation. Stopped its running containers and disabled restart policies on the existing containers, preserving their data. Persistent Compose policy and restart testing remain pending.
 - Reduced reported used RAM from 3.8 GiB to 2.8 GiB in the before/after snapshots. Approximately 4.3 GiB was available after stopping Greenbone.
 - Audited Docker resource usage and storage allocation. Large service datasets, duplicate data and unused resources are candidates for reviewed cleanup or migration, not completed changes.
@@ -151,7 +153,7 @@ These describe prior configuration, not a current independent security audit.
 
 ## Screenshots
 
-[Portainer dashboard](./portainer.png) · [Running containers](./containers.png)
+[Portainer dashboard](assets/portainer.png) · [Running containers](assets/containers.png)
 
 ### DNS filtering — Pi-hole
 

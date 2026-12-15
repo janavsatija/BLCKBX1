@@ -12,13 +12,14 @@ BLCKBX1 is the public portfolio; OPTIPLEXLAB ACADEMY is the learning programme. 
 - [x] Collect December CPU, RAM, storage and Docker inventory snapshots
 - [x] Verify Gigabit Ethernet link and preferred IPv4 route
 - [x] Stop Greenbone and disable restart policies on existing containers
+- [x] Restart policies, Pi-hole boot fix and DNS watchdog (13 Dec 2026)
+- [x] Unattended security upgrades and SMART monitoring enabled (13 Dec 2026)
 - [ ] Persist Greenbone on-demand policy in Compose and verify restart/recovery
 - [ ] Verify secondary network failover and complete Pi-hole Ethernet migration
-- [ ] Investigate Tailscale DNS warning and verify client resolution
+- [ ] Investigate Tailscale DNS warning (host intentionally uses `--accept-dns=false`) and verify client resolution
 - [ ] Complete firewall, exposure and network isolation audit
 - [ ] Review unused Docker resources, bulk-data migration and external-drive mount safeguards
-- [ ] Add disk health monitoring and test backup restoration
-- [ ] Restic backups, 3-2-1 strategy and restore test
+- [ ] Restic backups, 3-2-1 strategy and restore test (includes USB drive SMART check)
 - [ ] Verify SSH keys, evaluate key-only login and MFA without lockout
 - [ ] Verify persistent TCP timestamp remediation and rescan
 
