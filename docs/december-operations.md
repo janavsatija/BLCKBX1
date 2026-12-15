@@ -16,7 +16,16 @@ Improve reliability and resource headroom on an 8 GB headless Ubuntu homelab wit
 | Host DNS lookup | Successful during test |
 | Root filesystem | Approximately 38% used |
 
-These are point-in-time observations from the owner's terminal, not a benchmark or independent security assessment.
+Point-in-time measurements taken on the host.
+
+## Relocation incident — 13 December
+
+After moving the server, the Ethernet link came up but no traffic got through. A packet capture showed replies reaching the interface, which ruled out the cable and router. The cause was a firewall rule left over from an earlier lab-gateway experiment that dropped all IPv4 input on the wired port, loaded at boot by a systemd unit. IPv6 worked, which narrowed it down.
+
+Two further faults surfaced during recovery:
+
+- Pi-hole failed at boot because Docker bound DNS to the Tailscale address before Tailscale had connected. `net.ipv4.ip_nonlocal_bind=1` removed the race, and a watchdog now recreates Pi-hole if it stops answering queries.
+- The host resolved its own DNS through Pi-hole, so a Pi-hole fault blocked package updates. The host now uses the router resolver; clients keep Pi-hole filtering.
 
 ## On-demand vulnerability management
 
@@ -35,7 +44,8 @@ Planned approach: classify workloads, keep active latency-sensitive data on NVMe
 - Verify DNS reachability for tailnet clients and migrate Pi-hole bindings without losing access.
 - Review unused Docker resources individually; preserve required initialization jobs and rollback images.
 - Deploy Homepage with restricted access and minimal privileges.
-- Add disk health monitoring, backup restore tests and security verification.
+- Read SMART data from the USB drive (enclosure needs `-d sat` or a different bridge), add off-site backups and test a restore.
+- Test Wi-Fi failover by disconnecting Ethernet.
 
 ## Lessons
 

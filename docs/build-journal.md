@@ -53,6 +53,26 @@ Ran a vulnerability scan against my own server.
 ### 4. Actual Budget
 Self-hosted budgeting app in Docker, locked to localhost and reached over an SSH tunnel.
 
+### 5. Wired networking, reliability and on-demand services
+*December 2026.* Relocated the server, moved it to wired Ethernet and reduced idle resource use.
+
+**Relocation and recovery (13 Dec)**
+- Shut down cleanly and powered back up in the new location. Several containers stayed down because they had no restart policy; set `unless-stopped` on long-running services.
+- **Ethernet linked but passed no traffic.** A packet capture showed replies arriving on the wire, so the fault was on the host. Root cause: a leftover `INPUT -i <ethernet> -j DROP` rule from my earlier D-Link gateway experiment, loaded at boot by a systemd unit. Disabled the unit and retired the static lab Netplan file, both retained for deliberate reuse.
+- **Route priority:** Ethernet metric 100, Wi-Fi metric 600. Verified a 1 Gbps full-duplex link; a single speed test measured 444 Mbit/s wired against 299 Mbit/s wireless.
+- **Pi-hole failed after reboot.** Docker tried to bind DNS to the Tailscale address before Tailscale was up (`cannot assign requested address`). Fixed with `net.ipv4.ip_nonlocal_bind=1` and a cron watchdog that checks Pi-hole answers a real query and recreates the container if not.
+- **Removed a circular dependency.** The host resolved its own DNS through Pi-hole via Tailscale, so a Pi-hole fault broke package updates. The host now uses the router resolver (`tailscale set --accept-dns=false`); clients still use Pi-hole.
+- **Maintenance:** unattended security upgrades with a 04:00 reboot only when required; SMART monitoring enabled (the NVMe reports healthy; the USB enclosure does not pass SMART data by default).
+
+**On-demand vulnerability scanning (14 Dec)**
+- Disabled restart policies on the Greenbone containers. The initial Compose stop did not stop the running stack; I identified the project by its Compose labels, stopped the containers directly and confirmed zero were running.
+- Reported used RAM fell by about 1 GiB. No scanner data was deleted.
+
+**Storage migration attempt**
+- Validation rejected directory timestamp differences and the migration rolled back instead of switching to an unverified copy. Future checks must compare file content separately from directory metadata.
+
+**Topics explored:** route metrics, dual-homed hosts on one subnet, reading firewall rules against packet captures, boot ordering between Docker and VPN interfaces, and why a DNS server should not depend on itself. Full write-up: [December operations](december-operations.md).
+
 ---
 
 ## Troubleshooting journal
@@ -67,15 +87,8 @@ Self-hosted budgeting app in Docker, locked to localhost and reached over an SSH
 | Localhost-only dashboards inaccessible remotely | Used SSH tunnels rather than exposing administrative ports |
 | Limited RAM | Disabled Immich machine learning |
 | Git push blocked by email privacy | Configured GitHub no-reply email and PAT authentication |
-
-
-### December 2026 — wired networking and on-demand services
-
-- Verified Ethernet link negotiation and route priority while retaining the existing wireless connection.
-- Collected Docker, memory and storage inventory before planning cleanup.
-- Disabled restart policies on existing Greenbone containers. The initial Compose stop did not stop the running stack; verified project labels and stopped the targeted containers directly. A final container count confirmed zero running Greenbone containers.
-- Observed a reduction of about 1 GiB in reported used RAM. No scanner data was deleted.
-- A storage migration validation rejected directory timestamp differences; the operation rolled back rather than switching to an unverified copy. Future migration checks must distinguish directory metadata from file content changes.
-- Selected Homepage for service discovery and monitoring; deployment remains planned.
-
-[Operations case study](december-operations.md)
+| Containers down after planned shutdown | No restart policy; applied `unless-stopped` |
+| Ethernet linked but no traffic | Packet capture showed replies arriving; a leftover lab firewall rule dropped them; disabled its boot service |
+| Pi-hole failed to start after reboot | DNS bound to the Tailscale address before it existed; enabled `ip_nonlocal_bind` and added a query-based watchdog |
+| Host package updates failing | Host DNS depended on Pi-hole via Tailscale; switched the host to the router resolver |
+| Greenbone still running after Compose stop | Targeted containers by project label and verified the running count |

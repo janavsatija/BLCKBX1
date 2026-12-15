@@ -19,7 +19,7 @@ flowchart LR
   DLink[D-Link lab - optional internet uplink]
 ```
 
-This is a logical service-access sketch, not a verified physical network map. The D-Link has working internet connectivity when required, as reported by the lab owner. Its exact uplink path and isolation have not been independently verified; no permanent connection is asserted.
+This is a logical service-access sketch, not a verified physical network map. The D-Link has internet connectivity when required; its uplink path and isolation are not yet verified.
 
 ## Capacity snapshot
 
