@@ -41,9 +41,10 @@ Planned approach: classify workloads, keep active latency-sensitive data on NVMe
 
 ## Next steps
 
-- Verify DNS reachability for tailnet clients and migrate Pi-hole bindings without losing access.
 - Review unused Docker resources individually; preserve required initialization jobs and rollback images.
+- Review storage placement and validate mount dependencies before migration.
 - Deploy Homepage with restricted access and minimal privileges.
+- Verify DNS reachability for tailnet clients and migrate Pi-hole bindings without losing access.
 - Read SMART data from the USB drive (enclosure needs `-d sat` or a different bridge), add off-site backups and test a restore.
 - Test Wi-Fi failover by disconnecting Ethernet.
 

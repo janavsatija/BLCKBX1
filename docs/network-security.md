@@ -10,7 +10,7 @@ I explored using the OptiPlex as a gateway to the D-Link, including static addre
 ## Controls
 - No public forwarding reported; independent exposure verification pending
 - Key-based SSH configured; enforcing key-only access remains planned
-- Selected administrative dashboards restricted to localhost; Immich and BYTE are exceptions
+- Selected administrative dashboards restricted to localhost; Immich and AXIOM are exceptions
 - Samba restricted to an authenticated user
 - Random database credentials and changed Greenbone default credentials
 - Sensitive configuration excluded from Git
@@ -19,7 +19,7 @@ I explored using the OptiPlex as a gateway to the D-Link, including static addre
 Network isolation should be tested before deploying vulnerable targets. Review listening sockets, firewall rules, Docker port publishing and VPN access policy. Do not assume UFW alone controls every Docker-published port.
 
 ## Next steps
-Backups and recovery, SSH hardening, then centralised security logging. No vulnerable targets should be deployed until isolation is verified.
+Review Docker and storage allocation, verify DNS and service access, test backups and recovery, then complete SSH hardening and evaluate centralised security logging. No vulnerable targets should be deployed until isolation is verified.
 
 ## Observed service bindings — 27 November 2026
 
@@ -32,7 +32,7 @@ Backups and recovery, SSH hardening, then centralised security logging. No vulne
 | Greenbone | Loopback:443 and 9392 |
 | Actual Budget | Loopback:5006 |
 | Immich | All interfaces:2283 |
-| BYTE | LAN interface:8765 and 8890 |
+| AXIOM | LAN interface:8765 and 8890 |
 
 Listening addresses alone do not establish internet reachability. No firewall changes were made during evidence collection.
 

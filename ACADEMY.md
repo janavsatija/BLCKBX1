@@ -12,7 +12,7 @@ The learning programme behind BLCKBX1. Deployment is not mastery.
 6. Docker and Compose
 7. Storage, backups and recovery
 8. Infrastructure dashboards and monitoring
-9. Programming, APIs and BYTE
+9. Programming, APIs and AXIOM
 10. Security foundations and hardening
 11. Blue-team detection and incident response
 12. Authorised red-team labs
@@ -20,7 +20,7 @@ The learning programme behind BLCKBX1. Deployment is not mastery.
 14. Proxmox and virtualisation
 15. Kubernetes
 16. Cloud, automation and GitOps
-17. Embedded systems and BYTE MINI
+17. Embedded systems and AXIOM MINI
 18. Space tracking and receive-only SDR
 19. Career preparation
 
@@ -30,4 +30,4 @@ One lesson at a time. Explain concepts and commands, predict outcomes, perform a
 ## Knowledge tracker
 Statuses: not started, introduced, practising, understood, independently demonstrated, mastered. No mastery is claimed without evidence. Track exercises and evidence separately from deployment.
 
-Current focus: backups and restore testing, then SSH hardening (see [roadmap](ROADMAP.md)).
+Current focus: Docker lifecycle and storage management, then service monitoring, DNS verification, backups and security hardening (see [roadmap](ROADMAP.md)).

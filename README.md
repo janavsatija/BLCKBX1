@@ -27,7 +27,7 @@ A continuous record of builds, failures, troubleshooting, design decisions and l
 | [Linux driver troubleshooting](docs/ugreen-driver.md) | Restored wireless connectivity through driver and firmware investigation |
 | [Network security](docs/network-security.md) | Remote access, service boundaries and planned isolation verification |
 | [Vulnerability management](security/tcp-timestamps.md) | Identified a low-severity finding and verified a configuration change; rescan pending |
-| [BYTE](projects/BYTE/README.md) | Custom dashboard, API integration and repurposed hardware |
+| [AXIOM](projects/AXIOM/README.md) | Custom dashboard, API integration and repurposed hardware |
 
 Technologies explored: Linux, Docker, Git, SSH, DNS, TCP/IP, Tailscale and Greenbone. 
 
@@ -38,7 +38,7 @@ Technologies explored: Linux, Docker, Git, SSH, DNS, TCP/IP, Tailscale and Green
 | [Learning journey](JOURNEY.md) | Progress and lessons learned |
 | [UGREEN driver troubleshooting](docs/ugreen-driver.md) | Linux, firmware and DKMS |
 | [Network security](docs/network-security.md) | Architecture and access controls |
-| [Project BYTE](projects/BYTE/README.md) | Custom software development |
+| [Project AXIOM](projects/AXIOM/README.md) | Custom software development |
 | [Vulnerability remediation](security/tcp-timestamps.md) | Blue-team case study |
 | [Roadmap](ROADMAP.md) | Upcoming builds and purple-team goals |
 | [Academy](ACADEMY.md) | Learning and independent skill development |
@@ -69,7 +69,7 @@ Technologies explored: Linux, Docker, Git, SSH, DNS, TCP/IP, Tailscale and Green
 | OS | Ubuntu Server 26.04 LTS (headless) |
 
 ### Dashboard device
-Amazon Fire HD 6 (2014), repurposed for BYTE.
+Amazon Fire HD 6 (2014), repurposed for AXIOM, formerly Project BYTE. BYTE is the animated assistant within AXIOM.
 
 ### D-Link DIR-X3000Z (AX3000 Wi-Fi 6)
 Working dedicated lab router with an internet uplink connected when required. Isolation must be verified before security testing.
@@ -83,7 +83,7 @@ Working dedicated lab router with an internet uplink connected when required. Is
 - Switched Greenbone to on-demand operation. Stopped its running containers and disabled restart policies on the existing containers, preserving their data. Persistent Compose policy and restart testing remain pending.
 - Reduced reported used RAM from 3.8 GiB to 2.8 GiB in the before/after snapshots. Approximately 4.3 GiB was available after stopping Greenbone.
 - Audited Docker resource usage and storage allocation. Large service datasets, duplicate data and unused resources are candidates for reviewed cleanup or migration, not completed changes.
-- Selected Homepage for the next infrastructure dashboard deployment. Backups, disk health monitoring and DNS verification remain priorities.
+- Selected Homepage for the next infrastructure dashboard deployment. Backups, external-drive SMART access and DNS verification remain priorities.
 
 [December operations case study](docs/december-operations.md)
 
@@ -106,11 +106,11 @@ flowchart LR
         Docker --> Immich
         Docker --> Greenbone[Greenbone - on demand]
         Docker --> Actual[Actual Budget]
-        BYTE[BYTE - custom dashboard]
+        AXIOM[AXIOM - custom dashboard]
         Samba[Samba share]
     end
     Lab --> HDD[(2 TB storage)]
-    Tablet[Fire HD 6] --- BYTE
+    Tablet[Fire HD 6] --- AXIOM
     subgraph PlannedLab[D-Link lab - isolation unverified]
         Targets[CTFs and planned vulnerable targets]
     end
@@ -132,7 +132,8 @@ flowchart LR
 | ![Actual](https://img.shields.io/badge/Actual_Budget-6B46C1?style=for-the-badge) | Self-hosted budgeting |
 | ![Samba](https://img.shields.io/badge/Samba-SMB_share-555555?style=for-the-badge) | Network file share |
 | ![Greenbone](https://img.shields.io/badge/Greenbone-OpenVAS-66C430?style=for-the-badge) | Vulnerability scanning (on demand) |
-| BYTE | My custom music player and server monitoring dashboard |
+| AXIOM | Custom tablet dashboard, music interface and server monitoring; development paused |
+| [Homepage](https://gethomepage.dev/) | Infrastructure dashboard; selected, not deployed |
 
 ## Previously configured security choices
 
@@ -149,9 +150,11 @@ These describe prior configuration, not a current independent security audit.
 
 ## Build journal
 
-[Detailed builds and troubleshooting history](docs/build-journal.md) — Linux drivers, networking, BYTE, Samba, Immich, Greenbone and Actual Budget.
+[Detailed builds and troubleshooting history](docs/build-journal.md) — Linux drivers, networking, AXIOM, Samba, Immich, Greenbone and Actual Budget.
 
 ## Screenshots
+
+Historical evidence from November 2026; not a current service inventory. Redaction review is pending.
 
 [Portainer dashboard](assets/portainer.png) · [Running containers](assets/containers.png)
 
@@ -183,16 +186,16 @@ These describe prior configuration, not a current independent security audit.
 | Project | Purpose | Status |
 |---|---|---|
 | OPTIPLEXLAB | Core infrastructure | Operational; exposure and recovery verification pending |
-| BYTE | Custom dashboard | Existing; development paused |
-| BYTE MINI | CYD touchscreen | Planned |
+| AXIOM | Custom dashboard | Existing; development paused |
+| AXIOM MINI | CYD touchscreen | Planned |
 | ORBIT | Satellite tracking | Planned |
 | TRAP | Cowrie honeypot | Planned |
-| SENTINEL | SOC and detection | Planned |
+| SENTINEL | Network intrusion detection and future SOC telemetry | Historical offline ML prototype; reproduction and lab integration pending |
 | GODSEYE | Authorised intelligence research | Candidate; upstream project to verify |
 | Infrastructure dashboard | Homepage; Homelable for inventory | Selected; deployment planned |
 | Cloud lab | Proxmox, Kubernetes and GitOps | Planned |
 
-See [the full roadmap](ROADMAP.md). Reliability and backups come before new deployments.
+See [the full roadmap](ROADMAP.md). Reliability and backups come before new experimental deployments. Current work: targeted Docker cleanup, storage allocation, Homepage, DNS verification, monitoring, backups and security validation.
 
 ---
 

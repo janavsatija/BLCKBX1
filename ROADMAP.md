@@ -2,12 +2,25 @@
 
 BLCKBX1 is the public portfolio; OPTIPLEXLAB ACADEMY is the learning programme. One build at a time. All unchecked items are planned, not deployed.
 
+## Current execution order — December 2026
+
+1. Review and remove only confirmed unused Docker resources; retain scanner datasets and rollback assets.
+2. Optimise SSD/HDD allocation with mount safeguards, content validation and rollback.
+3. Deploy Homepage with private access.
+4. Verify Pi-hole Ethernet bindings and tailnet DNS.
+5. Verify disk health and resource monitoring.
+6. Configure independent backups and test recovery.
+7. Complete firewall, exposure and isolation verification.
+8. Publish verified infrastructure outcomes.
+
+AXIOM remains paused; no new application deployment is implied.
+
 ## 1. Foundations
 - [x] Rename repository to BLCKBX1
 - [x] Update and verify local Git remote
 - [x] Collect nine service screenshots and publish gallery
 - [ ] Review published screenshots for private information before promotion
-- [ ] Collect hardware, BYTE and Samba screenshots
+- [ ] Collect hardware, AXIOM and Samba screenshots
 - [x] Record RAM, storage and Docker port bindings snapshot (27 Nov 2026)
 - [x] Collect December CPU, RAM, storage and Docker inventory snapshots
 - [x] Verify Gigabit Ethernet link and preferred IPv4 route
@@ -27,20 +40,23 @@ BLCKBX1 is the public portfolio; OPTIPLEXLAB ACADEMY is the learning programme. 
 - [x] Select Homepage as the service dashboard
 - [ ] Deploy Homepage with private access and least-privilege integrations
 - [ ] Homelable manual network diagram, inventory and rack planning
-- [ ] Grafana and Prometheus monitoring
+- [ ] Verify existing SMART monitoring and external-drive bridge support; evaluate lightweight resource monitoring
+- [ ] Evaluate Grafana and Prometheus only if resource capacity permits
 - [ ] Reusable Compose files, runbooks, notifications
 - [ ] Evaluate reverse proxy, TLS and central authentication
 
 ## 3. Security
 - [ ] TRAP: isolated Cowrie honeypot with controlled test activity
-- [ ] SENTINEL: Wazuh log ingestion and Suricata IDS
+- [x] Recover historical SENTINEL offline network classifier prototype
+- [ ] SENTINEL: reproduce baseline, validate datasets and evaluation, develop independent Python skills
+- [ ] SENTINEL: evaluate authorised lab telemetry and Zeek/Suricata; consider Wazuh integration after capacity review
 - [ ] Isolated Juice Shop/DVWA and Active Directory lab
 - [ ] Purple-team exercise: simulate, detect, investigate, mitigate, retest
 - [ ] GODSEYE: verify exact upstream and evaluate authorised research use
 
 ## 4. Original projects
-- [ ] BYTE: paused; preserve existing version, resume modular redesign and authenticated API only when prioritised
-- [ ] BYTE MINI: CYD touchscreen
+- [ ] AXIOM: paused; preserve existing version, resume modular redesign and authenticated API only when prioritised
+- [ ] AXIOM MINI: CYD touchscreen
 - [ ] ORBIT: ISS and satellite tracking, pass predictions, NASA data, space weather
 - [ ] Receive-only SDR experiments
 - [ ] Optional tablet OS evaluation, retro cyberdeck, music/MIDI, private AI, LED wall, game server and escape-room CTF

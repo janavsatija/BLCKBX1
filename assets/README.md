@@ -59,7 +59,7 @@ Three connected devices shown.
 ## Remaining evidence
 
 - [ ] Physical setup and hardware photos
-- [ ] BYTE and Samba screenshots
+- [ ] AXIOM and Samba screenshots
 - [ ] Verified network diagram
 - [ ] Individual latest scan report and remediation retest evidence
 

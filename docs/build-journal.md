@@ -14,8 +14,8 @@ Explored static addressing, subnetting, DHCP, DNS, NAT, Linux forwarding, iptabl
 
 **Topics explored:** network boundaries, secure remote access, service dependencies and the importance of verifying changes.
 
-### 03. BYTE — my own software project
-BYTE is a music player and server monitoring dashboard I built, with Spotify integration and a minimalist interface on a repurposed Fire HD 6 tablet. It combines a self-hosted backend, API integration, Android/ADB experimentation and interface design. BYTE is an ongoing project, not a third-party application.
+### 03. AXIOM — my own software project
+AXIOM (formerly Project BYTE) is a music player and server monitoring dashboard I built, with Spotify integration and a minimalist interface on a repurposed Fire HD 6 tablet. It combines a self-hosted backend, API integration, Android/ADB experimentation and interface design. AXIOM is an original project, not a third-party application. BYTE remains the animated assistant character. Development is currently paused.
 
 **Topics explored:** application development, deployment, API integration and debugging.
 
@@ -34,7 +34,7 @@ Added a 2 TB drive and shared it to my Mac and iPhone.
 
 ### 2. Immich (photo management)
 Self-hosted alternative to Google Photos, running in Docker. Independent backup and restore verification remain pending.
-- Database on the fast SSD, photos on the 2 TB drive
+- Original storage design: database on SSD, photos on the 2 TB drive; current mounts must be verified before migration or cleanup
 - Machine learning disabled to fit in 8 GB of RAM
 - Default database password replaced with a random one
 

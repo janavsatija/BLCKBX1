@@ -14,7 +14,7 @@ flowchart LR
   SSH --> Admin[Loopback admin dashboards]
   Host --> Docker[Docker services]
   Docker --> Immich[Immich - all interfaces]
-  Host --> BYTE[BYTE - LAN binding]
+  Host --> AXIOM[AXIOM - LAN binding]
   Host --> Disk[External storage - 1.8 TiB]
   DLink[D-Link lab - optional internet uplink]
 ```
