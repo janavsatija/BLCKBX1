@@ -7,3 +7,5 @@
 - [r/homelab](https://www.reddit.com/r/homelab/): community inspiration.
 
 These are references, not claims of deployment or authorship. Review upstream licences and security before adapting configurations; retain attribution where required.
+
+- [Homepage](https://gethomepage.dev/): selected infrastructure dashboard; deployment pending.

@@ -64,7 +64,7 @@ Technologies explored: Linux, Docker, Git, SSH, DNS, TCP/IP, Tailscale and Green
 | RAM | 8 GB DDR4 |
 | Boot drive | 256 GB NVMe SSD |
 | Storage | 2 TB Seagate One Touch (USB, ext4) |
-| Network | UGREEN AX900 USB Wi-Fi 6 + USB Bluetooth adapter |
+| Network | Integrated Gigabit Ethernet (primary); UGREEN AX900 USB Wi-Fi 6 (secondary) |
 | OS | Ubuntu Server 26.04 LTS (headless) |
 
 ### Dashboard device
@@ -75,12 +75,24 @@ Working dedicated lab router with an internet uplink connected when required. Is
 
 ---
 
+## December 2026 infrastructure update
+
+- Migrated the preferred IPv4 route to wired Ethernet; verified a negotiated 1 Gbps full-duplex link. Wireless remains connected at a lower route priority; failover has not been tested.
+- Switched Greenbone to on-demand operation. Stopped its running containers and disabled restart policies on the existing containers, preserving their data. Persistent Compose policy and restart testing remain pending.
+- Reduced reported used RAM from 3.8 GiB to 2.8 GiB in the before/after snapshots. Approximately 4.3 GiB was available after stopping Greenbone.
+- Audited Docker resource usage and storage allocation. Large service datasets, duplicate data and unused resources are candidates for reviewed cleanup or migration, not completed changes.
+- Selected Homepage for the next infrastructure dashboard deployment. Backups, disk health monitoring and DNS verification remain priorities.
+
+[December operations case study](docs/december-operations.md)
+
 ## Architecture
 
 Logical service-access sketch; the D-Link uplink path and isolation are not yet verified. See [architecture notes](architecture/README.md).
 
 ```mermaid
 flowchart LR
+    Router[Home router] -- Gigabit Ethernet --> Lab
+    Router -. Secondary Wi-Fi .-> Lab
     Mac[MacBook] -- Tailscale VPN --> Lab
     Phone[iPhone] -- Tailscale VPN --> Lab
     subgraph Lab[OptiPlex - Ubuntu Server]
@@ -90,7 +102,7 @@ flowchart LR
         Docker --> Portainer
         Docker --> Kuma[Uptime Kuma]
         Docker --> Immich
-        Docker --> Greenbone
+        Docker --> Greenbone[Greenbone - on demand]
         Docker --> Actual[Actual Budget]
         BYTE[BYTE - custom dashboard]
         Samba[Samba share]
@@ -104,7 +116,7 @@ flowchart LR
 
 ---
 
-## Services
+## Selected infrastructure services
 
 | Tool | Purpose |
 |------|---------|
@@ -117,7 +129,7 @@ flowchart LR
 | ![Immich](https://img.shields.io/badge/Immich-4250AF?style=for-the-badge&logo=immich&logoColor=white) | Self-hosted photo management |
 | ![Actual](https://img.shields.io/badge/Actual_Budget-6B46C1?style=for-the-badge) | Self-hosted budgeting |
 | ![Samba](https://img.shields.io/badge/Samba-SMB_share-555555?style=for-the-badge) | Network file share |
-| ![Greenbone](https://img.shields.io/badge/Greenbone-OpenVAS-66C430?style=for-the-badge) | Vulnerability scanning |
+| ![Greenbone](https://img.shields.io/badge/Greenbone-OpenVAS-66C430?style=for-the-badge) | Vulnerability scanning (on demand) |
 | BYTE | My custom music player and server monitoring dashboard |
 
 ## Previously configured security choices
@@ -128,7 +140,7 @@ These describe prior configuration, not a current independent security audit.
 - **Admin dashboards locked to localhost.** Portainer, Uptime Kuma, Greenbone, Actual and the Pi-hole admin page only listen on the server itself; I reach them through SSH tunnels.
 - **Least-privilege file sharing.** The Samba share allows one named user, no guests.
 - **Credential hardening.** Database passwords are randomly generated; changed Greenbone's default admin login.
-- **Secret handling.** `.env` files are excluded with `.gitignore`; repository history has not been audited for secrets.
+- **Secret handling.** The repository ignores common local secret and data files. Ignore rules do not protect already-tracked files; repository history and screenshots still require a separate privacy review.
 - **Key-based SSH** from my Mac.
 
 ---
@@ -168,14 +180,14 @@ These describe prior configuration, not a current independent security audit.
 
 | Project | Purpose | Status |
 |---|---|---|
-| OPTIPLEXLAB | Core infrastructure | Existing; audit pending |
-| BYTE | Custom dashboard | Existing; redesign planned |
+| OPTIPLEXLAB | Core infrastructure | Operational; exposure and recovery verification pending |
+| BYTE | Custom dashboard | Existing; development paused |
 | BYTE MINI | CYD touchscreen | Planned |
 | ORBIT | Satellite tracking | Planned |
 | TRAP | Cowrie honeypot | Planned |
 | SENTINEL | SOC and detection | Planned |
 | GODSEYE | Authorised intelligence research | Candidate; upstream project to verify |
-| Infrastructure dashboard | Glance and Homelable | Planned |
+| Infrastructure dashboard | Homepage; Homelable for inventory | Selected; deployment planned |
 | Cloud lab | Proxmox, Kubernetes and GitOps | Planned |
 
 See [the full roadmap](ROADMAP.md). Reliability and backups come before new deployments.

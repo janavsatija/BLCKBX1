@@ -68,3 +68,14 @@ Self-hosted budgeting app in Docker, locked to localhost and reached over an SSH
 | Limited RAM | Disabled Immich machine learning |
 | Git push blocked by email privacy | Configured GitHub no-reply email and PAT authentication |
 
+
+### December 2026 — wired networking and on-demand services
+
+- Verified Ethernet link negotiation and route priority while retaining the existing wireless connection.
+- Collected Docker, memory and storage inventory before planning cleanup.
+- Disabled restart policies on existing Greenbone containers. The initial Compose stop did not stop the running stack; verified project labels and stopped the targeted containers directly. A final container count confirmed zero running Greenbone containers.
+- Observed a reduction of about 1 GiB in reported used RAM. No scanner data was deleted.
+- A storage migration validation rejected directory timestamp differences; the operation rolled back rather than switching to an unverified copy. Future migration checks must distinguish directory metadata from file content changes.
+- Selected Homepage for service discovery and monitoring; deployment remains planned.
+
+[Operations case study](december-operations.md)

@@ -9,13 +9,22 @@ BLCKBX1 is the public portfolio; OPTIPLEXLAB ACADEMY is the learning programme. 
 - [ ] Review published screenshots for private information before promotion
 - [ ] Collect hardware, BYTE and Samba screenshots
 - [x] Record RAM, storage and Docker port bindings snapshot (27 Nov 2026)
-- [ ] Complete CPU, firewall, exposure and network isolation audit
+- [x] Collect December CPU, RAM, storage and Docker inventory snapshots
+- [x] Verify Gigabit Ethernet link and preferred IPv4 route
+- [x] Stop Greenbone and disable restart policies on existing containers
+- [ ] Persist Greenbone on-demand policy in Compose and verify restart/recovery
+- [ ] Verify secondary network failover and complete Pi-hole Ethernet migration
+- [ ] Investigate Tailscale DNS warning and verify client resolution
+- [ ] Complete firewall, exposure and network isolation audit
+- [ ] Review unused Docker resources, bulk-data migration and external-drive mount safeguards
+- [ ] Add disk health monitoring and test backup restoration
 - [ ] Restic backups, 3-2-1 strategy and restore test
 - [ ] Verify SSH keys, evaluate key-only login and MFA without lockout
 - [ ] Verify persistent TCP timestamp remediation and rescan
 
 ## 2. Infrastructure
-- [ ] Glance or Homepage service dashboard
+- [x] Select Homepage as the service dashboard
+- [ ] Deploy Homepage with private access and least-privilege integrations
 - [ ] Homelable manual network diagram, inventory and rack planning
 - [ ] Grafana and Prometheus monitoring
 - [ ] Reusable Compose files, runbooks, notifications
@@ -29,7 +38,7 @@ BLCKBX1 is the public portfolio; OPTIPLEXLAB ACADEMY is the learning programme. 
 - [ ] GODSEYE: verify exact upstream and evaluate authorised research use
 
 ## 4. Original projects
-- [ ] BYTE: preserve existing version, modular redesign and authenticated API
+- [ ] BYTE: paused; preserve existing version, resume modular redesign and authenticated API only when prioritised
 - [ ] BYTE MINI: CYD touchscreen
 - [ ] ORBIT: ISS and satellite tracking, pass predictions, NASA data, space weather
 - [ ] Receive-only SDR experiments

@@ -2,7 +2,7 @@
 
 ## Current design
 
-The OptiPlex hosts self-hosted services. Remote administration uses Tailscale and SSH tunnels. The D-Link DIR-X3000Z is operational and internet-capable, with its uplink connected when required. Its Wi-Fi name is `optiplexlab 5ghz`. Current isolation is unverified.
+The OptiPlex hosts self-hosted services. Remote administration uses Tailscale and SSH tunnels. The D-Link DIR-X3000Z is operational and internet-capable, with its uplink connected when required. Current isolation is unverified.
 
 ## Earlier experiments
 I explored using the OptiPlex as a gateway to the D-Link, including static addressing, forwarding, NAT and firewall chains. This is historical experimentation, not the current topology.
@@ -35,3 +35,13 @@ Backups and recovery, SSH hardening, then centralised security logging. No vulne
 | BYTE | LAN interface:8765 and 8890 |
 
 Listening addresses alone do not establish internet reachability. No firewall changes were made during evidence collection.
+
+## December 2026 verification
+
+- Wired Ethernet is the preferred IPv4 route and negotiated 1 Gbps full duplex; wireless is still connected with a higher route metric. Failover has not been tested.
+- Host DNS resolution succeeded through the configured router resolver. Tailscale reported a DNS health warning during the audit; client-side DNS reachability remains to be verified.
+- Pi-hole DNS is still bound to the wireless and tailnet addresses; migration to the wired address remains pending. Preserve existing client access during any change.
+- Greenbone was stopped and restart policies disabled on existing containers; persistent Compose configuration remains pending.
+- Selected admin services remain loopback-bound. Immich and file sharing require a separate firewall and reachability review. Listening sockets alone do not establish public exposure.
+
+The November bindings above are historical evidence, not an exhaustive current inventory. No private addresses, access links or raw logs are needed for public documentation.

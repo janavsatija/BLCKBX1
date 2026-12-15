@@ -1,0 +1,42 @@
+# Local secrets and configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.kdbx
+*credentials*.json
+*secret*.json
+*token*.json
+secrets/
+private/
+local/
+*.local.yml
+*.local.yaml
+*.local.json
+
+# Runtime data, backups and diagnostics
+data/
+cache/
+backups/
+logs/
+*.log
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+*.tar
+*.tar.gz
+*.zip
+
+# Build and editor artifacts
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
