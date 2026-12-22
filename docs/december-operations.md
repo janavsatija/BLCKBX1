@@ -18,9 +18,29 @@ Improve reliability and resource headroom on an 8 GB headless Ubuntu homelab wit
 
 Point-in-time measurements taken on the host.
 
-## Relocation incident — 13 December
+## Wi-Fi to Ethernet migration — 13 December
 
-After moving the server, the Ethernet link came up but no traffic got through. A packet capture showed replies reaching the interface, which ruled out the cable and router. The cause was a firewall rule left over from an earlier lab-gateway experiment that dropped all IPv4 input on the wired port, loaded at boot by a systemd unit. IPv6 worked, which narrowed it down.
+### Motivation and design
+
+The original home-network uplink used a UGREEN AX900 USB Wi-Fi 6 adapter. I moved the server to its integrated Gigabit Ethernet interface for better expected network performance and to make it practical to relocate the headless OptiPlex to the garage. The change reduced dependence on wireless for everyday connectivity while retaining the adapter as a lower-priority connection.
+
+| Aspect | Before | After |
+|---|---|---|
+| Preferred home-network uplink | USB Wi-Fi 6 | Integrated Gigabit Ethernet |
+| Server placement | Dependent on the original wireless setup | Relocated to the garage |
+| IPv4 routing | Wireless preferred | Wired preferred; wireless secondary |
+| Link evidence | No comparable benchmark recorded here | 1 Gbps, full duplex negotiated |
+| Resilience | Wireless-dependent | Secondary Wi-Fi connected; failover untested |
+
+The negotiated wired link rate is not measured throughput or internet speed. Improved throughput and more consistent latency are design goals, not quantified results; a controlled before/after comparison is still needed.
+
+### Troubleshooting the relocation
+
+After moving the server, the Ethernet link came up but IPv4 traffic did not work. A packet capture showed replies reaching the interface, reducing the likelihood of a cable or upstream connectivity fault. IPv6 worked, further narrowing the diagnosis to IPv4 processing. The cause was a firewall rule left over from an earlier lab-gateway experiment that dropped IPv4 input on the wired port and was loaded at boot by a systemd unit. After resolving the stale rule, the preferred wired route and full-duplex Gigabit negotiation were verified.
+
+The key lesson was that link negotiation does not prove end-to-end connectivity: interface state, routing, packet flow and host firewall processing each need verification.
+
+### Service recovery
 
 Two further faults surfaced during recovery:
 
@@ -46,7 +66,8 @@ Planned approach: classify workloads, keep active latency-sensitive data on NVMe
 - Deploy Homepage with restricted access and minimal privileges.
 - Verify DNS reachability for tailnet clients and migrate Pi-hole bindings without losing access.
 - Read SMART data from the USB drive (enclosure needs `-d sat` or a different bridge), add off-site backups and test a restore.
-- Test Wi-Fi failover by disconnecting Ethernet.
+- Test Wi-Fi failover by disconnecting Ethernet during a controlled maintenance window with recovery access available.
+- Measure wired LAN throughput and latency using a controlled test; compare with wireless under equivalent conditions.
 
 ## Lessons
 
