@@ -4,19 +4,13 @@
 
 > Build. Break. Understand. Repeat.
 
-BLCKBX1 is the public portfolio of OPTIPLEXLAB. OPTIPLEXLAB ACADEMY is my learning programme. 
-
 ![Ubuntu](https://img.shields.io/badge/Ubuntu_Server-E95420?style=flat-square&logo=ubuntu&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 ![Tailscale](https://img.shields.io/badge/Tailscale-242424?style=flat-square&logo=tailscale&logoColor=white)
 ![Security](https://img.shields.io/badge/Focus-Blue_%2B_Red_Team-66C430?style=flat-square)
 ![Status](https://img.shields.io/badge/Status-Always_building-blue?style=flat-square)
 
-BLCKBX1 documents the development of OPTIPLEXLAB, a self-hosted infrastructure and cybersecurity laboratory built around a repurposed Dell OptiPlex.
-
-The project explores Linux administration, networking, containerisation, vulnerability management, automation and offensive and defensive security through practical experimentation.
-
-A continuous record of builds, failures, troubleshooting, design decisions and lessons learned.
+BLCKBX1 is the public portfolio of OPTIPLEXLAB, a self-hosted infrastructure and cybersecurity lab built around a repurposed Dell OptiPlex. I document practical Linux administration, networking, containerisation and security work, including what failed, how I diagnosed it and what I verified. OPTIPLEXLAB ACADEMY is my accompanying learning programme.
 
 ---
 
@@ -24,6 +18,7 @@ A continuous record of builds, failures, troubleshooting, design decisions and l
 
 | Case study | Practical evidence |
 |---|---|
+| [Wi-Fi to Ethernet migration](docs/december-operations.md#wi-fi-to-ethernet-migration--13-december) | Relocated the server to the garage, diagnosed an IPv4 firewall fault with packet capture and verified a full-duplex Gigabit link |
 | [Linux driver troubleshooting](docs/ugreen-driver.md) | Restored wireless connectivity through driver and firmware investigation |
 | [Network security](docs/network-security.md) | Remote access, service boundaries and planned isolation verification |
 | [Vulnerability management](security/tcp-timestamps.md) | Identified a low-severity finding and verified a configuration change; rescan pending |
@@ -51,7 +46,7 @@ Technologies explored: Linux, Docker, Git, SSH, DNS, TCP/IP, Tailscale and Green
 - Headless Ubuntu server with self-hosted services and Tailscale remote access. Public exposure and current service bindings are pending a fresh audit.
 - Selected admin dashboards locked to localhost and reached via **SSH tunnels**; key-based SSH; random database passwords and changed Greenbone default credentials.
 - Ran a **vulnerability scan on my own server** with Greenbone, identified a low-severity finding and verified a kernel configuration change. A follow-up scan and persistence check are planned.
-- Traced a post-relocation outage to a leftover lab firewall rule with a packet capture, moved the server to **wired Ethernet** and fixed services that failed to start after reboot.
+- Migrated from a USB Wi-Fi connection to **wired Gigabit Ethernet** for improved network performance and flexible server placement in the garage. Diagnosed the post-relocation IPv4 outage with packet capture and fixed boot-time service issues.
 - This repository is a growing record of what I build, what breaks, how I troubleshoot it and what I learn.
 
 ---
@@ -78,7 +73,7 @@ Working dedicated lab router with an internet uplink connected when required. Is
 
 ## December 2026 infrastructure update
 
-- Moved the preferred IPv4 route to wired Ethernet (1 Gbps full duplex) after diagnosing a leftover firewall rule that dropped wired traffic. Wireless stays connected at lower priority; failover testing is pending.
+- Previously, the server relied on a USB Wi-Fi adapter for its home-network uplink. I migrated it to wired Ethernet to improve network performance and enable relocation to the garage. After diagnosing a leftover firewall rule that blocked wired IPv4 traffic, I verified a 1 Gbps full-duplex link and the preferred wired IPv4 route. Wi-Fi remains connected at lower priority; failover and like-for-like throughput testing are pending.
 - Fixed Pi-hole failing at boot, removed the host's DNS dependency on Pi-hole and enabled unattended security updates and SMART monitoring.
 - Switched Greenbone to on-demand operation. Stopped its running containers and disabled restart policies on the existing containers, preserving their data. Persistent Compose policy and restart testing remain pending.
 - Reduced reported used RAM from 3.8 GiB to 2.8 GiB in the before/after snapshots. Approximately 4.3 GiB was available after stopping Greenbone.
@@ -89,7 +84,7 @@ Working dedicated lab router with an internet uplink connected when required. Is
 
 ## Architecture
 
-Logical service-access sketch; the D-Link uplink path and isolation are not yet verified. See [architecture notes](architecture/README.md).
+Post-migration logical service-access sketch; the OptiPlex uses wired Ethernet as its preferred uplink from its new location. This is not a verified physical network map; the D-Link uplink path and isolation are not yet verified. See [architecture notes](architecture/README.md).
 
 ```mermaid
 flowchart LR

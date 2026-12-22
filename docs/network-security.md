@@ -38,7 +38,7 @@ Listening addresses alone do not establish internet reachability. No firewall ch
 
 ## December 2026 verification
 
-- Wired Ethernet is the preferred IPv4 route and negotiated 1 Gbps full duplex; wireless is still connected with a higher route metric. Failover has not been tested.
+- The original USB Wi-Fi uplink was replaced as the preferred route by integrated Ethernet to improve expected network performance and enable relocation to the garage. Ethernet negotiated 1 Gbps full duplex; Wi-Fi is still connected with a higher route metric. End-to-end throughput and automatic failover have not been tested. See the [migration case study](december-operations.md#wi-fi-to-ethernet-migration--13-december).
 - Host DNS resolution succeeded through the configured router resolver. Tailscale reported a DNS health warning during the audit; client-side DNS reachability remains to be verified.
 - Pi-hole DNS is still bound to the wireless and tailnet addresses; migration to the wired address remains pending. Preserve existing client access during any change.
 - Greenbone was stopped and restart policies disabled on existing containers; persistent Compose configuration remains pending.
