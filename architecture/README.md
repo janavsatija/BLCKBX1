@@ -32,6 +32,8 @@ This is a logical service-access sketch, not a verified physical network map. Th
 
 ## Observed infrastructure — 14 December 2026
 
+The original uplink used a USB Wi-Fi 6 adapter. The migration to the integrated Ethernet interface enabled server relocation to the garage and was chosen for better expected network performance. Wi-Fi remains connected as a secondary route, not a verified failover mechanism. See the [migration case study](../docs/december-operations.md#wi-fi-to-ethernet-migration--13-december).
+
 ```mermaid
 flowchart LR
   Router[Home router] -->|Gigabit Ethernet primary| Host[Ubuntu OptiPlex]
@@ -45,7 +47,7 @@ flowchart LR
   Host --> HDD[(External bulk storage)]
 ```
 
-The preferred IPv4 route and link negotiation were observed; failover, firewall reachability and the separate lab router's isolation are not verified. This diagram intentionally covers selected infrastructure services, not a complete inventory.
+The preferred IPv4 route and 1 Gbps full-duplex link negotiation were observed (not a measured throughput benchmark); failover, firewall reachability and the separate lab router's isolation are not verified. This diagram intentionally covers selected infrastructure services, not a complete inventory.
 
 | Metric | Observed snapshot |
 |---|---|
